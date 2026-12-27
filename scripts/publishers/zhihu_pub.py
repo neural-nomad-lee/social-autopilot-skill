@@ -258,19 +258,23 @@ class ZhihuPinPublisher(BasePublisher):
                             steps_log=steps,
                         )
                     await page.locator("button:has-text('插入图片')").first.click()
-                    await asyncio.sleep(3.5)
-                    pin_state = {"attached": 0, "failed": False}
-                    if hasattr(page, "evaluate"):
-                        pin_state = await page.evaluate(
-                            """() => {
-                                const form = document.querySelector('.WritePinV2-Form');
-                                const box = form ? form.parentElement : null;
-                                if (!box) return { attached: 0, failed: false };
-                                const attached = box.querySelectorAll('img[src*="zhimg"]').length;
-                                const failed = (box.innerText || '').includes('加载失败');
-                                return { attached, failed };
-                            }"""
-                        )
+                    pin_state = {"attached": 0, "loaded": 0, "failed": False}
+                    for _ in range(12):
+                        await asyncio.sleep(1.0)
+                        if hasattr(page, "evaluate"):
+                            pin_state = await page.evaluate(
+                                """() => {
+                                    const form = document.querySelector('.WritePinV2-Form');
+                                    const box = form ? form.parentElement : null;
+                                    if (!box) return { attached: 0, loaded: 0, failed: false };
+                                    const imgs = Array.from(box.querySelectorAll('img[src*="zhimg"]'));
+                                    const loaded = imgs.filter((el) => el.complete && el.naturalWidth > 0).length;
+                                    const failed = (box.innerText || '').includes('加载失败');
+                                    return { attached: imgs.length, loaded, failed };
+                                }"""
+                            )
+                        if pin_state.get("failed") or pin_state.get("loaded", 0) >= len(target_images):
+                            break
                     if pin_state.get("failed"):
                         fail_shot = await save_step_screenshot(
                             page, self.settings.screenshots_dir, "zhihu_pin_img_failed"
