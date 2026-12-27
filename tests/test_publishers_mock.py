@@ -178,7 +178,7 @@ async def test_zhihu_and_xhs_publishers_dry_run_mock(tmp_path: Path, monkeypatch
             if "doneCards" in script:
                 return {"doneCards": 1, "spinners": 0, "readyImgs": 1, "cards": 1}
             if "zhimg" in script:
-                return {"attached": 1, "failed": False}
+                return {"attached": 1, "loaded": 1, "failed": False}
             if "上传失败" in script:
                 return False
             return True
