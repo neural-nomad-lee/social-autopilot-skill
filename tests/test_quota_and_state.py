@@ -126,6 +126,11 @@ async def test_quota_cooldown_and_history_memory(tmp_path: Path):
         assert len(hist["slots"]) >= 2
         assert len(hist["urls"]) >= 1
 
+    # Verify audit records remain safely readable after session_scope exits
+    assert dry.platform == "weibo" and dry.status == "dry_run_ok"
+    assert a1.status == "success"
+    assert art1.platform == "zhihu_article" and art1.status == "success"
+
 
 @pytest.mark.asyncio
 async def test_collector_deduplication_with_mock_transport(tmp_path: Path, monkeypatch):
