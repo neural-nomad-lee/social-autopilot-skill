@@ -202,7 +202,7 @@ def init_db(db_path: Path) -> None:
 def session_scope(db_path: Path) -> Generator[Session, None, None]:
     """Yield a transactional SQLModel session."""
     engine = get_engine(db_path)
-    with Session(engine) as session:
+    with Session(engine, expire_on_commit=False) as session:
         yield session
 
 
