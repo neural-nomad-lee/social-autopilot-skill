@@ -407,17 +407,21 @@ def publish(
                         )
                     )
                 )
+        audit_summaries = [
+            (rec.platform, rec.status, rec.message, rec.screenshot_path)
+            for rec in audits
+        ]
 
-    if not audits:
+    if not audit_summaries:
         console.print(f"[yellow]No pending posts/articles found for {issue_date} ({target}).[/yellow]")
         raise typer.Exit(code=0)
 
     has_fatal = False
-    for rec in audits:
-        console.print(f"[{rec.platform}] status=[bold]{rec.status}[/bold] — {rec.message}")
-        if rec.screenshot_path:
-            console.print(f"  Screenshot: [cyan]{rec.screenshot_path}[/cyan]")
-        if rec.status in ("failed", "needs_login", "captcha_blocked"):
+    for plat, st, msg, shot in audit_summaries:
+        console.print(f"[{plat}] status=[bold]{st}[/bold] — {msg}")
+        if shot:
+            console.print(f"  Screenshot: [cyan]{shot}[/cyan]")
+        if st in ("failed", "needs_login", "captcha_blocked"):
             has_fatal = True
     if has_fatal:
         raise typer.Exit(code=1)
