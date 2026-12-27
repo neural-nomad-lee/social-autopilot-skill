@@ -1,0 +1,58 @@
+[project]
+name = "social-autopilot-skill"
+version = "0.1.0"
+description = "Autonomous multi-platform social media content maintenance and publishing skill for Xiaohongshu, Weibo, and Zhihu"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "neural-nomad-lee" }
+]
+keywords = [
+    "agent-skills",
+    "xiaohongshu",
+    "weibo",
+    "zhihu",
+    "playwright",
+    "social-media-automation",
+    "content-automation",
+]
+dependencies = [
+    "playwright>=1.49.0",
+    "jinja2>=3.1.4",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "sqlmodel>=0.0.22",
+    "httpx>=0.27.2",
+    "feedparser>=6.0.11",
+    "beautifulsoup4>=4.12.3",
+    "typer>=0.13.0",
+    "rich>=13.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.4",
+]
+
+[project.scripts]
+social-autopilot = "scripts.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["scripts"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["scripts", "tests"]

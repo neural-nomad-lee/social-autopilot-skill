@@ -1,0 +1,30 @@
+[
+  {
+    "name": "GitHub Trending (Python)",
+    "source_type": "github",
+    "url_or_query": "trending:python",
+    "category_hint": "opensource_and_tools",
+    "weight": 1.3
+  },
+  {
+    "name": "Hacker News Stories",
+    "source_type": "hackernews",
+    "url_or_query": "developer tools automation design",
+    "category_hint": "industry_and_buzz",
+    "weight": 1.2
+  },
+  {
+    "name": "Lobsters Feed",
+    "source_type": "rss",
+    "url_or_query": "https://lobste.rs/rss",
+    "category_hint": "opensource_and_tools",
+    "weight": 1.15
+  },
+  {
+    "name": "CSS-Tricks / Frontend",
+    "source_type": "rss",
+    "url_or_query": "https://css-tricks.com/feed/",
+    "category_hint": "design_and_frontend",
+    "weight": 1.1
+  }
+]

@@ -1,0 +1,27 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Sensitive Runtime State, Sessions & Credentials (NEVER COMMIT)
+.env
+.env.*
+.auth/
+*_state.json
+*_profile/
+state/
+data/
+outputs/
+screenshots/
+*.db
+*.sqlite*
+
+# OS
+.DS_Store
+Thumbs.db

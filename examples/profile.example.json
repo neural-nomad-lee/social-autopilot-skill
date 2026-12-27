@@ -1,0 +1,20 @@
+{
+  "brand_name": "Creator Studio",
+  "brand_monogram": "CS",
+  "brand_handle": "@your_handle",
+  "brand_tagline": "Creator Studio · 高信噪比实战与效率笔记",
+  "eyebrow_label": "CURATED BRIEF · STUDIO",
+  "cover_quote": "高信噪比表达、拒绝空洞套话、面向真实实践判断。",
+  "niche": "Developer Tools, Indie Product Engineering & Design Workflows",
+  "tone_guidelines": "客观务实、结构清晰、重一手实测与可落地行动建议，拒绝夸张标题党。",
+  "card_theme": "daily_alternate",
+  "daily_post_target": 2,
+  "daily_max_posts": 5,
+  "min_publish_interval_minutes": 180,
+  "xhs_daily_max_posts": 2,
+  "xhs_min_publish_interval_minutes": 360,
+  "enable_weibo": true,
+  "enable_zhihu_pin": true,
+  "enable_zhihu_article": true,
+  "enable_xiaohongshu": true
+}

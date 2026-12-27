@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 540px;
+    min-height: 720px;
+    background: #efeee9;
+    color: #181a1f;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    padding: 32px 30px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .header-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(24, 26, 31, 0.28);
+    margin-bottom: 16px;
+  }
+  .brand {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .date-meta {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: #555962;
+  }
+  .card-heading {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+  .card-subtitle {
+    font-size: 12.5px;
+    color: #555962;
+    margin-bottom: 18px;
+  }
+  .swiss-row {
+    display: flex;
+    gap: 18px;
+    padding: 16px 0;
+    border-top: 1px solid rgba(24, 26, 31, 0.22);
+  }
+  .left-meta {
+    width: 118px;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(24, 26, 31, 0.2);
+    padding-right: 12px;
+    font-size: 11px;
+    line-height: 1.55;
+    color: #4b515c;
+  }
+  .left-idx {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: #181a1f;
+    margin-bottom: 4px;
+  }
+  .right-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .item-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 7px;
+  }
+  .p-line {
+    font-size: 12px;
+    line-height: 1.62;
+    color: #272b33;
+    margin-top: 4px;
+  }
+  .p-line strong {
+    color: #111317;
+  }
+  .bottom-split {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(24, 26, 31, 0.28);
+    display: flex;
+    gap: 18px;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: #3f4550;
+  }
+  .bottom-left {
+    width: 118px;
+    flex-shrink: 0;
+    font-weight: 700;
+    color: #181a1f;
+  }
+  body.xhs-34 {
+    height: 720px;
+    padding: 28px 30px 66px;
+  }
+  body.xhs-34 .header-grid {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+  body.xhs-34 .card-heading {
+    font-size: 19.5px;
+    margin-bottom: 4px;
+  }
+  body.xhs-34 .card-subtitle {
+    margin-bottom: 12px;
+  }
+  body.xhs-34 .swiss-row {
+    padding: 13px 0;
+  }
+  body.xhs-34 .p-line {
+    font-size: 11.7px;
+    line-height: 1.54;
+  }
+  body.xhs-34 .bottom-split {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+</style>
+</head>
+<body class="{% if xhs_mode %}xhs-34{% endif %}">
+  <div>
+    <div class="header-grid">
+      <div class="brand">{{ brand_name }} · {{ card.kicker }}</div>
+      <div class="date-meta">{{ issue_date }} · P{{ card_index }}/{{ card_total }}</div>
+    </div>
+
+    <h1 class="card-heading">{{ card.heading }}</h1>
+    {% if card.subtitle %}
+    <p class="card-subtitle">{{ card.subtitle }}</p>
+    {% endif %}
+
+    {% for item in card_items %}
+    <div class="swiss-row">
+      <div class="left-meta">
+        <div class="left-idx">0{{ loop.index }}</div>
+        {% if item.source_name %}<div>{{ item.source_name }}</div>{% endif %}
+        {% if item.source_domain %}
+        <div style="font-family:monospace;font-size:10px;opacity:0.75;">{{ item.source_domain }}</div>
+        {% endif %}
+        {% if item.tags %}
+        <div style="margin-top:6px;">{{ item.tags[:2] | join(' · ') }}</div>
+        {% endif %}
+      </div>
+      <div class="right-body">
+        <div class="item-title">{{ item.title }}</div>
+        {% for pt in item.resolved_points %}
+        <div class="p-line"><strong>{{ pt.label }}：</strong>{{ pt.text }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="bottom-split">
+    <div class="bottom-left">{{ brand_handle or brand_name }}<br />SLOT #{{ slot_index }}</div>
+    <div>{{ card.takeaway or brand_tagline }}</div>
+  </div>
+</body>
+</html>
